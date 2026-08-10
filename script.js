@@ -217,7 +217,7 @@ if (contactForm) {
             );
 
             window.location.href = `mailto:hansnaufal76@gmail.com?subject=${subject}&body=${body}`;
-            showNotification('✓ Email anda sudah terkirim ya.', 'success');
+            showNotification('Email anda sudah terkirim ya.', 'success');
             contactForm.reset();
         } catch (error) {
             showNotification('Terjadi kesalahan. Silakan coba lagi.', 'error');
