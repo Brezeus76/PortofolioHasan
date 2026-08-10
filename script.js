@@ -1,11 +1,3 @@
-/* ================================
-   PORTFOLIO - ENHANCED JAVASCRIPT
-   ================================ */
-
-// =====================================================
-// 1. LAZY LOADING FOR IMAGES
-// =====================================================
-
 const imageObserverOptions = {
     threshold: 0.01,
     rootMargin: '50px'
@@ -27,14 +19,9 @@ const imageObserver = new IntersectionObserver((entries) => {
     });
 }, imageObserverOptions);
 
-// Observe all lazy images
 document.querySelectorAll('img.lazy').forEach(img => {
     imageObserver.observe(img);
 });
-
-// =====================================================
-// 2. MOBILE MENU TOGGLE
-// =====================================================
 
 const hamburger = document.getElementById('hamburger');
 const navMenu = document.getElementById('navMenu');
@@ -45,7 +32,6 @@ if (hamburger) {
         hamburger.classList.toggle('active');
     });
 
-    // Close menu when a link is clicked
     document.querySelectorAll('.nav-link').forEach(link => {
         link.addEventListener('click', () => {
             navMenu.classList.remove('active');
@@ -53,7 +39,6 @@ if (hamburger) {
         });
     });
 
-    // Close menu when clicking outside
     document.addEventListener('click', (e) => {
         if (!e.target.closest('.navbar')) {
             navMenu.classList.remove('active');
@@ -61,10 +46,6 @@ if (hamburger) {
         }
     });
 }
-
-// =====================================================
-// 3. NAVBAR SCROLL EFFECT
-// =====================================================
 
 let ticking = false;
 window.addEventListener('scroll', () => {
@@ -84,10 +65,6 @@ window.addEventListener('scroll', () => {
     }
 });
 
-// =====================================================
-// 4. SMOOTH SCROLL FOR NAVIGATION
-// =====================================================
-
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
@@ -100,10 +77,6 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         }
     });
 });
-
-// =====================================================
-// 5. ACTIVE NAV LINK ON SCROLL
-// =====================================================
 
 window.addEventListener('scroll', () => {
     const sections = document.querySelectorAll('section');
@@ -124,10 +97,6 @@ window.addEventListener('scroll', () => {
     });
 });
 
-// =====================================================
-// 6. NOTIFICATION SYSTEM
-// =====================================================
-
 function showNotification(message, type = 'success') {
     const notificationContainer = document.getElementById('notificationContainer') || createNotificationContainer();
     
@@ -140,12 +109,10 @@ function showNotification(message, type = 'success') {
     
     notificationContainer.appendChild(notification);
     
-    // Add show animation
     requestAnimationFrame(() => {
         notification.classList.add('show');
     });
     
-    // Remove notification after 4 seconds
     setTimeout(() => {
         notification.classList.remove('show');
         setTimeout(() => {
@@ -166,7 +133,6 @@ function createNotificationContainer() {
     `;
     document.body.appendChild(container);
     
-    // Add notification styles
     const style = document.createElement('style');
     style.textContent = `
         .notification {
@@ -209,10 +175,6 @@ function createNotificationContainer() {
     return container;
 }
 
-// =====================================================
-// 7. CONTACT FORM HANDLER
-// =====================================================
-
 const contactForm = document.getElementById('contactForm');
 
 if (contactForm) {
@@ -243,34 +205,29 @@ if (contactForm) {
             return;
         }
         
-        // Disable button during submission
         const submitBtn = contactForm.querySelector('button[type="submit"]');
         const originalText = submitBtn.textContent;
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Mengirim...';
-        
+        submitBtn.textContent = 'Membuka email...';
+
         try {
-            // Simulate API call or integrate with real backend
-            await new Promise(resolve => setTimeout(resolve, 1000));
-            
-            // Success message
-            showNotification('✓ Pesan berhasil dikirim! Terima kasih telah menghubungi saya.', 'success');
-            
-            // Reset form
+            const subject = encodeURIComponent(`Pesan dari ${name}`);
+            const body = encodeURIComponent(
+                `Halo Hasan,\n\nNama: ${name}\nEmail: ${email}\n\nPesan:\n${message}`
+            );
+
+            window.location.href = `mailto:hansnaufal76@gmail.com?subject=${subject}&body=${body}`;
+            showNotification('✓ Email client terbuka. Silakan kirim pesan Anda.', 'success');
             contactForm.reset();
         } catch (error) {
             showNotification('Terjadi kesalahan. Silakan coba lagi.', 'error');
         } finally {
-            // Reset button
             submitBtn.disabled = false;
             submitBtn.textContent = originalText;
         }
     });
 }
 
-// =====================================================
-// 8. INTERSECTION OBSERVER FOR FADE-IN ANIMATION
-// =====================================================
 
 const observerOptions = {
     threshold: 0.1,
@@ -285,15 +242,11 @@ const observer = new IntersectionObserver((entries) => {
     });
 }, observerOptions);
 
-// Observe all elements with animate class
 document.querySelectorAll('.project-card, .skill-item, .stat').forEach(element => {
     element.classList.add('fade-in');
     observer.observe(element);
 });
 
-// =====================================================
-// 9. COUNTER ANIMATION FOR STATISTICS
-// =====================================================
 
 function animateCounters() {
     const stats = document.querySelectorAll('.stat h3');
@@ -323,7 +276,6 @@ function animateCounters() {
     });
 }
 
-// Trigger counter animation when about section is visible
 const aboutSection = document.querySelector('.about');
 let countAnimated = false;
 
@@ -341,9 +293,6 @@ if (aboutSection) {
     aboutObserver.observe(aboutSection);
 }
 
-// =====================================================
-// 10. PARALLAX EFFECT FOR HERO SECTION
-// =====================================================
 
 window.addEventListener('scroll', () => {
     const hero = document.querySelector('.hero');
@@ -355,9 +304,6 @@ window.addEventListener('scroll', () => {
     }
 });
 
-// =====================================================
-// 11. SMOOTH SCROLL TO TOP BUTTON
-// =====================================================
 
 function createScrollToTopButton() {
     const button = document.createElement('button');
@@ -410,12 +356,8 @@ function createScrollToTopButton() {
     });
 }
 
-// =====================================================
-// 12. KEYBOARD NAVIGATION
-// =====================================================
 
 document.addEventListener('keydown', (e) => {
-    // Close mobile menu on Escape
     if (e.key === 'Escape') {
         if (navMenu && navMenu.classList.contains('active')) {
             navMenu.classList.remove('active');
@@ -424,9 +366,6 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
-// =====================================================
-// 13. PERFORMANCE OPTIMIZATION - REQUEST ANIMATION FRAME FOR SCROLL EVENTS
-// =====================================================
 
 let isScrolling = false;
 
@@ -440,9 +379,6 @@ window.addEventListener('scroll', () => {
     }
 });
 
-// =====================================================
-// 14. INITIALIZATION
-// =====================================================
 
 document.addEventListener('DOMContentLoaded', () => {
     // Create scroll to top button
@@ -463,9 +399,6 @@ document.addEventListener('DOMContentLoaded', () => {
     console.log('Portfolio initialized successfully! 🚀');
 });
 
-// =====================================================
-// 15. TOUCH SUPPORT FOR MOBILE
-// =====================================================
 
 let touchStartX = 0;
 let touchEndX = 0;
@@ -510,9 +443,6 @@ if ('requestIdleCallback' in window) {
     });
 }
 
-// =====================================================
-// 17. CONSOLE WELCOME MESSAGE
-// =====================================================
 
 console.log(
     '%c👋 Selamat datang di Portfolio Hasan Naufal Salim!',
