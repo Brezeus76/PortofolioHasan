@@ -424,10 +424,6 @@ function handleSwipe() {
     }
 }
 
-// =====================================================
-// 16. PREFETCH RESOURCES FOR BETTER PERFORMANCE
-// =====================================================
-
 if ('requestIdleCallback' in window) {
     requestIdleCallback(() => {
         // Preload images that might be needed
